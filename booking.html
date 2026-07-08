@@ -89,13 +89,13 @@
         <h2 style="margin-bottom:6px;">Tell us what you need</h2>
         <p style="color:var(--ink-soft);font-size:15px;margin-bottom:30px;">Fields marked <span class="req">*</span> are required.</p>
 
-        <form id="booking-form" action="https://formsubmit.co/ajax/[email protected]" method="POST">
-          <!-- FormSubmit configuration -->
-          <input type="hidden" name="_subject" value="New Booking Request — VELVET PREMIUM SPA">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
+        <form id="booking-form" name="booking" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="booking">
+          <input type="hidden" name="subject" value="New Booking Request — VELVET PREMIUM SPA">
           <!-- Honeypot spam trap -->
-          <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off">
+          <p class="hp-field" style="position:absolute;left:-9999px;">
+            <label>Leave this field blank: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </p>
 
           <div class="form-row">
             <div class="field">

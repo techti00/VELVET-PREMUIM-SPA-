@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // Booking form submission (FormSubmit.co — see README for setup)
+  // Booking form submission (Netlify Forms)
   var form = document.getElementById('booking-form');
   if (form) {
     var statusEl = document.getElementById('form-status');
@@ -39,12 +39,12 @@ document.addEventListener('DOMContentLoaded', function () {
       statusEl.textContent = 'Sending your request…';
       submitBtn.disabled = true;
 
-      var data = new FormData(form);
+      var data = new URLSearchParams(new FormData(form)).toString();
 
-      fetch(form.action, {
+      fetch('/', {
         method: 'POST',
         body: data,
-        headers: { 'Accept': 'application/json' }
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
       })
         .then(function (response) {
           if (response.ok) {
